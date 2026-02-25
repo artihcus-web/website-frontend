@@ -2,11 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../images/Logooo.png';
 import { FaTwitter, FaLinkedin, FaBlog } from 'react-icons/fa';
-import { useSiteContent } from '../../context/SiteContentContext';
 
 const Header = () => {
-  const { getImage } = useSiteContent();
-  const logoUrl = getImage('header_logo') || logo;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -265,7 +262,7 @@ const Header = () => {
           <div className="flex-shrink-0 mr-8">
             <Link to="/" className="block">
               <img
-                src={logoUrl}
+                src={logo}
                 alt="Artihcus Global"
                 className="h-10 w-auto sm:h-12 md:h-14"
               />

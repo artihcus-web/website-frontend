@@ -6,20 +6,14 @@ import ind from '../../Components/images/idnlocation.png';
 import usa from '../../Components/images/usalocation.png';
 import uae from '../../Components/images/uaelocation.png';
 import Contacthome from '../HomeComponents/ContactHome/Contacthome';
-import { useSiteContent } from '../../context/SiteContentContext';
 
 function Contact() {
-  const { getImage } = useSiteContent();
-  const heroImage = getImage('contact_hero') || contactImage;
-  const mapIndia = getImage('contact_map_india') || ind;
-  const mapUsa = getImage('contact_map_usa') || usa;
-  const mapUae = getImage('contact_map_uae') || uae;
   return (
     <div>
       {/* Background Image Section */}
       <div
         className="w-full bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})`, height: `calc(50vh - 64px)` }} // Adjust 64px based on header height
+        style={{ backgroundImage: `url(${contactImage})`, height: `calc(50vh - 64px)` }} // Adjust 64px based on header height
       >
         {/* Overlay Content */}
         <div className="flex items-center justify-center h-full bg-black bg-opacity-50">
@@ -67,7 +61,7 @@ function Contact() {
               className="block mt-4"
             >
               <img
-                src={mapIndia}
+                src={ind}
                 alt="Hyderabad Location"
                 className="rounded-lg shadow-md"
               />
@@ -102,7 +96,7 @@ function Contact() {
               className="block mt-4"
             >
               <img
-                src={mapUsa}
+                src={usa}
                 alt="USA Location"
                 className="rounded-lg shadow-md"
               />
@@ -137,7 +131,7 @@ function Contact() {
               className="block mt-4"
             >
               <img
-                src={mapUae}
+                src={uae}
                 alt="UAE Location"
                 className="rounded-lg shadow-md"
               />
