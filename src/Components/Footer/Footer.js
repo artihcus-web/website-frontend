@@ -3,8 +3,11 @@ import logo from '../images/Logooo.png';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPhoneAlt, faEnvelope, faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
- 
+import { useSiteContent } from '../../context/SiteContentContext';
+
 const Footer = () => {
+  const { getImage } = useSiteContent();
+  const logoUrl = getImage('footer_logo') || logo;
   const aboutRoutes = {
     'Careers': '/about/careers',
     'Events': '/about/events',
@@ -38,7 +41,7 @@ const Footer = () => {
         <div className="lg:col-span-1">
           <div className="bg-white p-4 rounded-lg w-48 mb-6">
             <img
-              src={logo}
+              src={logoUrl}
               alt="Artihcus Global"
               className="w-full"
             />

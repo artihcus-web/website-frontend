@@ -2,17 +2,24 @@ import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
 import contactImage from '../images/Contact.jpg';
-import ind from '../../Components/images/idnlocation.png';  // Correct import
-import usa from '../../Components/images/usalocation.png';  // Correct import
-import uae from '../../Components/images/uaelocation.png';  // Correct import
- import Contacthome from '../HomeComponents/ContactHome/Contacthome';
+import ind from '../../Components/images/idnlocation.png';
+import usa from '../../Components/images/usalocation.png';
+import uae from '../../Components/images/uaelocation.png';
+import Contacthome from '../HomeComponents/ContactHome/Contacthome';
+import { useSiteContent } from '../../context/SiteContentContext';
+
 function Contact() {
+  const { getImage } = useSiteContent();
+  const heroImage = getImage('contact_hero') || contactImage;
+  const mapIndia = getImage('contact_map_india') || ind;
+  const mapUsa = getImage('contact_map_usa') || usa;
+  const mapUae = getImage('contact_map_uae') || uae;
   return (
     <div>
       {/* Background Image Section */}
       <div
         className="w-full bg-cover bg-center"
-        style={{ backgroundImage: `url(${contactImage})`, height: `calc(50vh - 64px)` }} // Adjust 64px based on header height
+        style={{ backgroundImage: `url(${heroImage})`, height: `calc(50vh - 64px)` }} // Adjust 64px based on header height
       >
         {/* Overlay Content */}
         <div className="flex items-center justify-center h-full bg-black bg-opacity-50">
@@ -48,7 +55,7 @@ function Contact() {
             </p>
  
             <p className="mt-2">
-              <strong>Phone:</strong> +91–40–35160930
+              <strong>Phone:</strong> +91-40-35248660 / +91 6301082458
             </p>
             <p className="mt-2">
               <strong>Email:</strong> info@arthicus.com
@@ -60,7 +67,7 @@ function Contact() {
               className="block mt-4"
             >
               <img
-                src={ind}  // Use imported image
+                src={mapIndia}
                 alt="Hyderabad Location"
                 className="rounded-lg shadow-md"
               />
@@ -83,7 +90,7 @@ function Contact() {
               6565 N MacArthur Blvd Suite 225 Irving, TX 75039, USA.
             </p>
             <p className="mt-2">
-              <strong>Phone:</strong> +91–40–35160930
+              <strong>Phone:</strong> +91-40-35248660
             </p>
             <p className="mt-2">
               <strong>Email:</strong> info@arthicus.com
@@ -95,7 +102,7 @@ function Contact() {
               className="block mt-4"
             >
               <img
-                src={usa}  // Use imported image
+                src={mapUsa}
                 alt="USA Location"
                 className="rounded-lg shadow-md"
               />
@@ -114,8 +121,8 @@ function Contact() {
               .
             </p>
             <p className="mt-4">
-              <strong>Address:</strong> Arthicus Technologies Co. L.L.C. <br />
-              Office 43–44, Al Fahidi, Bur Dubai, P.O.Box 49759 Dubai, UAE.
+              <strong>Address:</strong> Artihcus Technologies LLC <br />
+              Building Name/No: Bu Haleeba Plaza, 503A Plot 256-0 Al Murqabat Street, Deira, Dubai, UAE.
             </p>
             <p className="mt-2">
               <strong>Phone:</strong> +91–40–35160930
@@ -124,13 +131,13 @@ function Contact() {
               <strong>Email:</strong> info@arthicus.com
             </p>
             <a
-              href="https://www.google.com/maps?q=Al+Fahidi,+Bur+Dubai,+UAE"
+              href="https://www.google.com/maps?q=Bu+Haleeba+Plaza,+503A+Plot+256+Al+Murqabat+Street,+Deira,+Dubai,+UAE"
               target="_blank"
               rel="noopener noreferrer"
               className="block mt-4"
             >
               <img
-                src={uae}  // Use imported image
+                src={mapUae}
                 alt="UAE Location"
                 className="rounded-lg shadow-md"
               />
