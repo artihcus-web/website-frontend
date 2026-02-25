@@ -62,7 +62,7 @@ const Header = () => {
         navigate(route);
       }
     } else {
-      // Default routing logic for other sections
+      // Default routing logic for other 
       const baseRoute = title.toLowerCase().replace(/\s+/g, '-');
       if (subItem) {
         const subItemRoute = subItem.toLowerCase().replace(/\s+/g, '-');
