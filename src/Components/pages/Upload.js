@@ -141,8 +141,6 @@ const Upload = () => {
     jobs: [],
     siteContent: [],
   });
-  const [cmsForm, setCmsForm] = useState({ key: "", value: "", type: "image", label: "", category: "general" });
-  const [cmsFile, setCmsFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notification, setNotification] = useState(null);
 
