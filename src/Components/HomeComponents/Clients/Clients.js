@@ -30,17 +30,10 @@ import johnkeelles from "../../images/johnkeelles.png";
 import ibm from "../../images/ibm.png";
 import stellium from "../../images/stellium.png";
 import pwc from "../../images/pwc.png";
-import { useSiteContent } from '../../../context/SiteContentContext';
-
-const LEFT_KEYS = ['client_kpmg','client_colgate','client_innovapptive','client_infokrafts','client_merck','client_somany','client_vishal','client_ltm','client_majid','client_element','client_kito','client_danfoss','client_daikin','client_franke','client_lohiacorp','client_selig','client_vishalairplaza','client_bajaj'];
-const RIGHT_KEYS = ['client_kpmg','client_techmahindra','client_nttdata','client_techwave','client_yash','client_accenture','client_capgemini','client_ltm','client_kagool','client_phoenix','client_fusion','client_johnkeelles','client_ibm','client_stellium','client_pwc'];
-const LEFT_FALLBACKS = [KPMG,Colgate,Innovapptive,Infokrafts,Merck,somany,Vishal,LTM,madjid,element,kito,Danfoss,daikin,Franke,Lohiacorp,seliggroups,vishalairplaza,bajaj];
-const RIGHT_FALLBACKS = [KPMG,TechMahindra,NTTData,Techwave,yash,accenture,capgemini,LTM,Kagool,Phoenix,fusion,johnkeelles,ibm,stellium,pwc];
 
 const Clients = () => {
-  const { getImage } = useSiteContent();
-  const leftLogos = LEFT_KEYS.map((key, i) => getImage(key) || LEFT_FALLBACKS[i]);
-  const rightLogos = RIGHT_KEYS.map((key, i) => getImage(key) || RIGHT_FALLBACKS[i]);
+  const leftLogos = [KPMG, Colgate, Innovapptive, Infokrafts, Merck, somany, Vishal, LTM, madjid, element, kito, Danfoss, daikin, Franke, Lohiacorp, seliggroups, vishalairplaza, bajaj];
+  const rightLogos = [KPMG, TechMahindra, NTTData, Techwave, yash, accenture, capgemini, LTM, Kagool, Phoenix, fusion, johnkeelles, ibm, stellium, pwc];
  
   const LogoGrid = ({ logos }) => (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
